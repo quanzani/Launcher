@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80821ab7_e69d87ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1762940
+      },
+      "writtenOn": "2026-02-13T06:43:29Z",
+      "side": 1,
+      "message": "Hello,\n\nI encountered a crash when using multiple users and switching between users often. The cause of this appears to be a race condition. Let me know what you think of this patch. Note that I don\u0027t have access to NexusLauncherTests, so I can\u0027t run any of the unit tests myself.\n\nThanks,\nPaul",
+      "revId": "e0035c28fef5afae99b3d4069acec65fa5370aee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
