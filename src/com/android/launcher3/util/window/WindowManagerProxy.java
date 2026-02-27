@@ -178,7 +178,9 @@ public class WindowManagerProxy implements ResourceBasedOverride, SafeCloseable 
             // it's initiated from fullscreen apps.
             int navBarWidth = getDimenByName(systemRes, NAVBAR_LANDSCAPE_LEFT_RIGHT_SIZE);
             switch (getRotation(context)) {
+                case Surface.ROTATION_0 -> rightNav = navBarWidth;
                 case Surface.ROTATION_90 -> rightNav = navBarWidth;
+                case Surface.ROTATION_180 -> leftNav = navBarWidth;
                 case Surface.ROTATION_270 -> leftNav = navBarWidth;
             }
         }

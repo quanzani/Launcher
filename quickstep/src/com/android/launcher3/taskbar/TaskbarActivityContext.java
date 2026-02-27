@@ -633,6 +633,11 @@ public class TaskbarActivityContext extends BaseTaskbarContext {
     private WindowManager.LayoutParams createAllWindowParams() {
         final int windowType =
                 ENABLE_TASKBAR_NAVBAR_UNIFICATION ? TYPE_NAVIGATION_BAR : TYPE_NAVIGATION_BAR_PANEL;
+        int dispRot = getDisplay().getRotation();
+        boolean isLandscape = mDeviceProfile.getDeviceProperties().isLandscape();
+        boolean originalLandscape = ((dispRot == Surface.ROTATION_0 || dispRot == Surface.ROTATION_180) && isLandscape)
+                                   || ((dispRot == Surface.ROTATION_90 || dispRot == Surface.ROTATION_270) && !isLandscape);
+
         WindowManager.LayoutParams windowLayoutParams =
                 createDefaultWindowLayoutParams(windowType, TaskbarActivityContext.WINDOW_TITLE);
 
@@ -642,14 +647,14 @@ public class TaskbarActivityContext extends BaseTaskbarContext {
                     createDefaultWindowLayoutParams(windowType,
                             TaskbarActivityContext.WINDOW_TITLE);
             if (isPhoneButtonNavMode()) {
-                populatePhoneButtonNavModeWindowLayoutParams(rot, lp);
+                populatePhoneButtonNavModeWindowLayoutParams(rot, lp, originalLandscape);
             }
             windowLayoutParams.paramsForRotation[rot] = lp;
         }
 
         // Override with current layout params
         WindowManager.LayoutParams currentParams =
-                windowLayoutParams.paramsForRotation[getDisplay().getRotation()];
+                windowLayoutParams.paramsForRotation[dispRot];
         windowLayoutParams.width = currentParams.width;
         windowLayoutParams.height = currentParams.height;
         windowLayoutParams.gravity = currentParams.gravity;
@@ -662,12 +667,15 @@ public class TaskbarActivityContext extends BaseTaskbarContext {
      * navigation users
      */
     private void populatePhoneButtonNavModeWindowLayoutParams(int rot,
-            WindowManager.LayoutParams lp) {
+            WindowManager.LayoutParams lp, boolean isOriginalLandscape) {
         lp.width = WindowManager.LayoutParams.MATCH_PARENT;
         lp.height = WindowManager.LayoutParams.MATCH_PARENT;
         lp.gravity = Gravity.BOTTOM;
 
         // Override with per-rotation specific values
+        if (isOriginalLandscape) // The phone with landscape mode can regard as phone with ROTATION_90
+            rot = (rot + 1) % 4;
+
         switch (rot) {
             case Surface.ROTATION_0, Surface.ROTATION_180 -> {
                 lp.height = mLastRequestedNonFullscreenSize;
